@@ -12,11 +12,13 @@ typedef struct Point{
 // 一个矩形可以用两个点坐标表示, 分别位于'左上'和'右下'
 // 于是便在其中嵌套了'两个struct Point'结构体
 struct Rectangle{
+    char name[20];
     Point topleft;
     Point bottomright;
 };
 
 struct Triangle{
+    char name[20];
     Point p1;
     Point p2;
     Point p3;
@@ -63,13 +65,13 @@ int main(){
     // Point p2 = (Point){6,4};
     // struct Rectangle r1 = (struct Rectangle){p1, p2};
 
-    struct Rectangle r1 = (struct Rectangle){{3,2}, {6,4}}; // 这里在内部写Point时, 编译器已经知道了里面数据的'对应类型'(Point), 直接创建Point结构体就好了
+    struct Rectangle r1 = (struct Rectangle){"NormalRectangle", {3,2}, {6,4}}; // 这里在内部写Point时, 编译器已经知道了里面数据的'对应类型'(char* 和 struct Point), 直接创建对应的数据 & 结构体就好了
     // 以上两种写法均可
-    printf("The area of r1 is: %d \n", get_rec_area(r1));
+    printf("The area of %s is: %d \n", r1.name, get_rec_area(r1));
 
-    struct Triangle t1 = (struct Triangle){{1,3},{2,1},{4,3}};
-    printf("The area of t1 is: %f \n", get_tri_area(t1));
+    struct Triangle t1 = (struct Triangle){"UniformTriangle",{1,3},{2,1},{4,3}}; // 同上, 内部struct Point结构体无需'(Point)'强转, 声明和前面的'char *'一样 (直接创建声明即可)
+    printf("The area of %s is: %f \n", t1.name, get_tri_area(t1));
 
-    struct Triangle t2 = (struct Triangle){{1,4},{5,1},{7,3}};
-    printf("The area of t2 is: %f \n", get_tri_area(t2));
+    struct Triangle t2 = (struct Triangle){"IrregularTriangle", {1,4},{5,1},{7,3}};
+    printf("The area of %s is: %f \n", t2.name, get_tri_area(t2));
 }
