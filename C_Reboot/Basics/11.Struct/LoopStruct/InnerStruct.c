@@ -3,11 +3,14 @@
 #include<stdlib.h> // 用到了其中的 max()
 #define PrintLine printf("\n")
 
+// 创建结构体 Point, 记录'点'的x, y 坐标信息
 typedef struct Point{
     int x;
     int y;
 } Point;
 
+// 一个矩形可以用两个点坐标表示, 分别位于'左上'和'右下'
+// 于是便在其中嵌套了'两个struct Point'结构体
 struct Rectangle{
     Point topleft;
     Point bottomright;
@@ -19,41 +22,40 @@ struct Triangle{
     Point p3;
 };
 /* ------------------------------------- */
-struct Rectangle get_minmax(Point arr[], int length){
-    int x_min = arr[0].x;
-    int x_max = arr[0].x;
-    int y_min = arr[0].y;
-    int y_max = arr[0].y;
-
-    for(int i=0; i< length; i++){
-        if(arr[i].x > x_max){
-            x_max = arr[i].x;
-        }else if(arr[i].x < x_min){
-            x_min = arr[i].x;
-        }if(arr[i].y > y_max){
-            y_max = arr[i].y;
-        }else if(arr[i].y < y_min){
-            y_min = arr[i].y;
-        }
-    }
-
-    struct Rectangle shape = (struct Rectangle){{x_max, y_max}, {x_min, y_min}};
-    return shape;
-}
-
 // 假设坐标系的 右下象限均 > 0
+
+// 给定一个'矩形'结构体, 直接根据其'两点坐标'求长宽后算面积, 返回int整数
 int get_rec_area(struct Rectangle rec){
     int length = abs(rec.bottomright.x - rec.topleft.x);
     int width = abs(rec.bottomright.y - rec.topleft.y);
     return length*width;
 }
 
+
+// 给定一个'三角形'结构体, 将其顶点用'鞋带定理'求对应面积 (Tips: '鞋带定理'适用于'任意多边形'求面积)
 float get_tri_area(struct Triangle tri){
-    Point point_arr[] = {tri.p1, tri.p2, tri.p3};
-    struct Rectangle shape = get_minmax(point_arr, 3);
-    return (float)get_rec_area(shape) * 0.5;
+    // '鞋带定理'原理: 利用坐标系构建一个'大梯形', 随后减去各个'小点'构成的'小梯形', 最终'大减小'得到"余下"多边形的面积
+    /*这里我们将其用于求'任意不规则三角形'的面积
+        个人用纸笔推导了一遍, 简化算式如下:
+        任意选择一个顶点作为'起点', 顺时针照抄一遍所有顶点, 竖式排列, 最后再抄一次'起点'
+        x1 y1 (起点)
+        x2 y2 
+        x3 y3 (最后一点)
+        x1 y1 ('补抄'一次起点)
+
+        分别斜向交错, 俩俩相乘
+        (斜右下) x1y2 + x2y3 + x3y1
+        (斜右上) x2y1 + x3y2 + x1y3
+
+        求面积: | (斜右下乘积) - (斜左上乘积) | x 1/2
+        
+    */ 
+    int right_down_product = (tri.p1.x * tri.p2.y) + (tri.p2.x * tri.p3.y) + (tri.p3.x * tri.p1.y);
+    int right_top_product = (tri.p2.x * tri.p1.y) + (tri.p3.x * tri.p2.y) + (tri.p1.x * tri.p3.y);
+    float area = abs(right_down_product - right_top_product) * 0.5;
+
+    return area;
 }
-/* ------------------------------------- */
 
 /* ------------------------------------- */
 int main(){
