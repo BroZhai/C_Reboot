@@ -42,13 +42,13 @@ int main(){
     }
     PrintLine;
 
-    mysterious_number.d = 1.14;
-    printf("The size of mysterious_number is now: %zu Bytes, the value is: %.2f \n", sizeof(mysterious_number), mysterious_number);
+    mysterious_number.d = 5.25;
+    printf("The size of mysterious_number is now: %zu Bytes, the value is: %.20f \n", sizeof(mysterious_number), mysterious_number); // 此处打印出的'后20位小数'正常, 被准确表示
     printf("The address of 'mysterioud_number.d' is: %p \n", ptr_double);
     printf("So theoretically, the pointer num_ptr can be directly dereferenced as a double: %.2f \n", *(ptr_double));
     PrintLine;
 
-    mysterious_number.i = 114;
+    mysterious_number.i = 514;
     // *num_ptr = 514; // 利用int* 指针也可以对 union共同体的值进行修改 (前提是共同体'有该类型' 和 '用对指针类型')
     printf("The size of mysterious_number is now: %zu Bytes, the value is: %d \n", sizeof(mysterious_number), mysterious_number.i);
     printf("The dereferenced value of num_ptr is now: %d \n", *(ptr_int));
@@ -56,6 +56,18 @@ int main(){
 
     // mysterious_number 当前存的是 int 值, 其他类型的均为'默认值' (即mysterious_number.f = 0.0, mysterious_number.d 也为 0)
     printf("The value of mysterious_number.f is now: %f \n", mysterious_number.f); 
-    printf("The value of mysterious_number.d is now: %f \n", mysterious_number.d); 
+    printf("The value of mysterious_number.d is now: %.20f \n", mysterious_number.d);  // 打印到后续的值时发现有'奇怪的值'出来了, Union中'前4Byte'被mysterious_number.i的"514"覆盖了, printf读float时把这个"514"当成了原来double小数的'尾数', 从而读到了一个'异常的正确值' XD
+    // Union共用体内存排布
+    /**
+     * 一开始:                       00 00 00 00  00 00 00 00 (共计8Byte, 未写入任何数据)
+     * mysterious_number.d赋值:      00 00 00 00  00 00 15 40 (double 5.25十六进制表示: 40 15 00 00... x86-64系统中采用'倒排')
+     * mysterious_number.i赋值:     (00 00 02 02) 00 00 15 40 (int 514赋值只占了共用体的'前4Byte', 后4Byte并没用任何变动!!)
+     * 所以最后输出 mysterious_number.d 看上去像是正常值, 但是对比前后双方的'完整输出', 便可发现'前4Byte'被int'重写'的端倪
+     */
+    PrintLine;
 
+    mysterious_number.f = 2.525;
+    printf("The value of mysterious_number.f is now: %f \n", mysterious_number.f);
+    printf("The value of mysterious_number.d is now: %.20f \n", mysterious_number.d); // 现在这里的'前4Byte'又被float 2.525 重写了
+    
 }
