@@ -4,17 +4,17 @@
 
 // 研究一下<string.h>头文件中各种常用的方法
 // Tips: char数组[] 本质上就是'字符'起始地址, 一个char*指向 和 char[]数组 可以算是等效的 XD
-// 但是在细节上有区别, 如 char[] 是'明确声明'的数组, 可以被sizeof()统计长度, 而数组起始地址的char*不行 (sizeof()统计的只是'地址长度'而非'数组长度')
+// 但是在细节上有区别, 如 char[] 是'明确声明'的数组, 可以被sizeof()统计长度, 而数组起始地址的char*不行 (sizeof()统计的只是'地址(指针)长度'而非'数组长度')
 
 int main(){
     // strcpy(新地址, 原地址);  将'新地址'的字符串内容 用 '原地址'的字符串覆盖, 将返回'新地址'的指针 (和传入的一样)
     // 注: 新地址需要有'足够的大小'来接收'原地址'的字符串内容! (不能用'空指针'! 因为'空指针'并没有实际分配内存大小)
-    // char str1[] = "Baka"; // 等效于 char* str1="Baka"; 这里的大小为 5 Byte (4 + 1)
-    char str1[] = "Everyone is baka!"; // 18 Byte + 1
+    // char str1[] = "Baka"; // 等效于 char* str1="Baka"; 这里的大小为 5 Byte (4 + 1) (+1 是因为最后的'\0')
+    char str1[] = "Everyone is baka!"; // 17 Byte + 1
     char* str2 = "Pancake"; // 7 Byte + 1
     // char* empty_space; // 这里原本想试试能不能用'空指针'当'接收空间', 结果是不行, '空指针'并没分配任何的'实际存储空间', 导致在strcpy()的时候炸了 XD
 
-    int size1 = sizeof(str1) / sizeof(str1[0]) + 1;
+    int size1 = sizeof(str1) / sizeof(str1[0]);
     int size2 = sizeof(str2) / sizeof(str2[0]);
     printf("The current content in str1: %s \nstr2: %s\n", str1, str2);
     printf("The size of str1 is: %d, str2: %d \n", size1, size2);
@@ -23,7 +23,7 @@ int main(){
     printf("Doing strcpy()...\n");
     strcpy(str1, str2);
     // strcpy(empty_space, str2);
-    size1 = sizeof(str1) / sizeof(str1[0]) + 1;
+    size1 = sizeof(str1) / sizeof(str1[0]);
     printf("The size of str1 is: %d, str2: %d\n", size1, size2); // 可以发现原来声明的'数组大小'并没有变化, 只是内容被完全替换了而已
     printf("The current content in str1: %s \nstr2: %s\n", str1, str2);
     PrintLine;

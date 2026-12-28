@@ -9,7 +9,7 @@ int main(){
     // 常规读入一个有符号十进制整数 %d
     signed int a;
     printf("Please enter a randon decimal number: ");
-    scanf("%d", &a); // scanf利用变量a的'地址'将值映射到变量a上去
+    scanf("%d", &a); // scanf将读到的整数值存储到'a变量'分配的地址上去
     printf("The value of signed int a in DECIMAL is: %d\n", a);
     PrintLine;
 

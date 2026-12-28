@@ -8,9 +8,9 @@ int a=4, b=3;
 
 int main(){
     // 常规if判断
-    if(3*a-2*b){ // 0 = false, 不会进入下面的分支, 而直接跳到最下面else的分支
+    if(3*a-2*b){ // 结果为'非0'(true) 进入下面的分支
         printf("3 x a - 2 x b is NOT 0! Regarded as a TRUE result \n");
-    }else{ 
+    }else{  // 结果为0(false) 则进入这里的else分支
         printf("3 x a - 2 x b is 0! which has lead a jump to this statement. \n");
     }
 

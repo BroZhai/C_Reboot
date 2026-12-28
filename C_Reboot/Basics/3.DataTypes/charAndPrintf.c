@@ -14,8 +14,8 @@ int main(){
     PrintLine;
     // C中的字符串本质上就是'字符数组',但是它的声明可以用各种各样奇怪的方式
     char letter_str[] = "ABCD"; // 常规char数组声明, (可以修改)
-    // 以上声明等价于 char letter_str[] = {'A','B','C','D','\0'}, 长度为5, 数组最后一定有个'\0'当'结束符'    
-    printf("The address of letter_str is: %p, its size is %zu, the content is: %s\n", (void*)letter_str, strlen(letter_str), letter_str);
+    // 以上声明等价于 char letter_str[] = {'A','B','C','D','\0'}, sizeof() 长度为5, 数组最后一定有个'\0'当'结束符' (但strlen()获取出的'实际内容长度'为4)
+    printf("The address of letter_str is: %p, its content size using strlen() is %zu, sizeof() is %zu, the content is: %s\n", (void*)letter_str, strlen(letter_str), sizeof(letter_str), letter_str);
     letter_str[0] = 'E'; // 直接通过下标修改'第0个元素'
     printf("letter_str after changing: %s\n", letter_str); // "EBCD"
 

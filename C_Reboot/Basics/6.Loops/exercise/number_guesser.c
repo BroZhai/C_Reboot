@@ -29,7 +29,7 @@ int main(){
     int is_correct = 0;
     int guess_count = 0;
     int input_value;
-    printf("Welcome to Number Guesser!\n");
+    printf("Welcome to Number Guesser! Range: %d - %d \n", left, right);
 
     do{
         printf("\nPlease enter your answer: ");

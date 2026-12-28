@@ -74,7 +74,7 @@ void show_bin(signed int input_value){
 
         // 最精妙的'+1'部分 (拿笔推了半天就这么几行XD)
         int carry = 1;
-        for(int i=bin_length-1; i>=0 && carry; i--){ // 从最后一位开始处理, 如果进位符为0则可结束循环 (往前的值不用动了)
+        for(int i=bin_length-1; i>=0 && carry; i--){ // 从最后一位开始处理, 如果进位符carry为0则可结束循环 (往前的值不用动了)
             int current_bit_sum = bin_list[i] + carry; // 计算当前位的和
             bin_list[i] = current_bit_sum & 1; // 更新当前位的值
             carry = current_bit_sum >> 1; // 右移'总和'一位, 准备和下一位进行相加 (位数对齐), 右移完的结果如果是1则表示'进位'(需要接着算), 0则表示'无需进位'(结束运算)
