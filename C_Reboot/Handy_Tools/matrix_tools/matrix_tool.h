@@ -1,0 +1,1 @@
+void print_2d_matrix(int* arr, int row, int col);

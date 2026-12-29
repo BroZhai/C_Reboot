@@ -1,5 +1,6 @@
 #include<stdio.h>
-#include"bit_tool.h" // 引入自己写的一个bit操作工具库, 具体实现在'bit_tool.c'
+#include"../../../Handy_Tools/bit_tools/bit_tool.h" // 引入自己写的一个bit操作工具库, 具体实现在'../../../Handy_Tools/bit_tools/bit_tool.c'
+// 编译用 gcc main.c ../../../Handy_Tools/bit_tools/bit_tool.c
 
 #define PrintLine printf("\n")
 

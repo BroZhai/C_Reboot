@@ -23,4 +23,21 @@ int main(){
 
 
     int final_matrix[2][2];
+    int fin_row=0, fin_col=0;
+    int current_result=0;
+    
+    // 核心运算部分
+    for(int i=0; i<=f_rows; i++){
+        for(int j=0; j<=s_cols; j++){
+            current_result += first_matrix[i][j] * second_matrix[j][i];
+        }
+        if(i%2==0 && i!=0){
+            fin_row++;
+        }
+        final_matrix[fin_row%2][fin_col%2] = current_result;
+        fin_col++;
+        current_result = 0;
+    }
+
+    
 }
