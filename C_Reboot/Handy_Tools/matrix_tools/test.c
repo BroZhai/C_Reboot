@@ -15,15 +15,17 @@ int mt[2][3] = {
 */
 
 int main(){
-    printf("Double pointer mt, pointing to the first inner array address \nmt's address is: %p, address+1: %p, mt has a size of %d, which has %d elements, dereferenced value *mt: %p \n\n",
-          (void*)mt, (void*)(mt+1) ,sizeof(mt), sizeof(mt)/sizeof(mt[0]), *mt); // 注意: 此处第二个参(void*)(mt+1), 要先算的是(mt+1), mt是'一维数组的长度'(12 Byte), 所以mt + 1 = mt基址 + 1 * 12 Byte
-    // 倘若先执行了 (void*) mt 再加1, 那么mt的偏移量会直接变成'1 Byte'! 而不是先前的 12 Byte! 下面的其他操作同理
-    // 注: sizeof()在本程序中直接读到了'mt'的'创建大小', 所以可以直接算出size, 将指针传递到其他函数中, sizeof可就看不出来了 XD
-    printf("Single pointer *mt, pointing to the first element address in the first array \n*mt's address is: %p, address+1: %p, *mt has a size of %d, dereferenced value(int value) **mt: %d \n", 
-          (void*)*mt, (void*)((*mt)+1) ,sizeof(*mt), **mt);
-    printf("So we know that the starting address of this 2d array is :%p, the Exterior shift is %d byte, and inner shift is %d byte\n",
-          (void*)mt, sizeof(*mt), sizeof(**mt));
+    // printf("Double pointer mt, pointing to the first inner array address \nmt's address is: %p, address+1: %p, mt has a size of %d, which has %d elements, dereferenced value *mt: %p \n\n",
+    //       (void*)mt, (void*)(mt+1) ,sizeof(mt), sizeof(mt)/sizeof(mt[0]), *mt); // 注意: 此处第二个参(void*)(mt+1), 要先算的是(mt+1), mt是'一维数组的长度'(12 Byte), 所以mt + 1 = mt基址 + 1 * 12 Byte
+    // // 倘若先执行了 (void*) mt 再加1, 那么mt的偏移量会直接变成'1 Byte'! 而不是先前的 12 Byte! 下面的其他操作同理
+    // // 注: sizeof()在本程序中直接读到了'mt'的'创建大小', 所以可以直接算出size, 将指针传递到其他函数中, sizeof可就看不出来了 XD
+    // printf("Single pointer *mt, pointing to the first element address in the first array \n*mt's address is: %p, address+1: %p, *mt has a size of %d, dereferenced value(int value) **mt: %d \n", 
+    //       (void*)*mt, (void*)((*mt)+1) ,sizeof(*mt), **mt);
+    // printf("So we know that the starting address of this 2d array is :%p, the Exterior shift is %d byte, and inner shift is %d byte\n",
+    //       (void*)mt, sizeof(*mt), sizeof(**mt));
     
     CLG;
     print_2d_matrix((int*) mt, 2, 3);
+
+    
 }
