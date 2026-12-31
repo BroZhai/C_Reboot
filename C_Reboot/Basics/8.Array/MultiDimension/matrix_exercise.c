@@ -29,7 +29,7 @@ int main(){
     int current_result=0;
     int cur_row=0, cur_col=0;
     
-    // 核心运算部分
+    // 核心运算部分 (failed to implement)
     for(int i=0; i<=f_rows; i++){ // 0,1,2
         for(int j=0; j<=s_cols; j++){ // 0,1,2
             current_result += first_matrix[cur_row][j] * second_matrix[j][cur_row];

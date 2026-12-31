@@ -26,6 +26,9 @@ int main(){
     
     CLG;
     print_2d_matrix((int*) mt, 2, 3);
+    swap(*mt, *mt+3);
+    printf("After swapping:\n");
+    print_2d_matrix((int*) mt, 2, 3);
 
     
 }

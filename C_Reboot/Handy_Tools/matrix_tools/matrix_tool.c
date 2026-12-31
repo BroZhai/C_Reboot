@@ -22,14 +22,14 @@ void print_2d_matrix(int* arr, int row, int col){
     }
 }
 
-void transpose_2d_matrix(int* arr, int row, int col){
-    int shift_add = 0;
-    printf("Result Matrix: \n");
-        for(int i=0; i<row; i++){
-            for(int j=0; j<col; j++){
-                printf("%d, ", (int)*((char*)arr + shift_add));
-                shift_add+=4;
-            }
-        CLG;
-    }
-}
+// void transpose_2d_matrix(int* arr, int row, int col){
+//     int shift_add = 0;
+//     printf("Result Matrix: \n");
+//         for(int i=0; i<row; i++){
+//             for(int j=0; j<col; j++){
+//                 printf("%d, ", (int)*((char*)arr + shift_add));
+//                 shift_add+=4;
+//             }
+//         CLG;
+//     }
+// }
