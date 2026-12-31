@@ -3,4 +3,4 @@
 int win_get_random(int min, int max); 
 
 // 在UNIX平台: 取得指定范围内的随机值 [min, max];
-// int unix_get_random(int min, int max);
+int unix_get_random(int min, int max);
