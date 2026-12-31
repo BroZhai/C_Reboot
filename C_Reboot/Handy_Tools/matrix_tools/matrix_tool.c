@@ -22,15 +22,15 @@ void print_2d_matrix(int* arr, int row, int col){
     }
 }
 
-int* transpose_2d_matrix(int* arr, int row, int col){
-    int new_matrix[col][row]; // 这一步要么用C99的Variable Length Array特性(VLA)
-    // printf("Result Matrix: \n");
-    //     for(int i=0; i<row; i++){
-    //         for(int j=0; j<col; j++){
-    //             printf("%d, ", (int)*((char*)arr + shift_add));
-    //             shift_add+=4;
-    //         }
-    //     CLG;
-    // }
-    return new_matrix;
-}
+// int* transpose_2d_matrix(int* arr, int row, int col){
+//     int new_matrix[col][row]; // 这一步要么用C99的Variable Length Array特性(VLA)
+//     // printf("Result Matrix: \n");
+//     //     for(int i=0; i<row; i++){
+//     //         for(int j=0; j<col; j++){
+//     //             printf("%d, ", (int)*((char*)arr + shift_add));
+//     //             shift_add+=4;
+//     //         }
+//     //     CLG;
+//     // }
+//     return new_matrix;
+// }
