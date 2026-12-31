@@ -1,0 +1,1 @@
+gcc number_guesser.c ../../../Handy_Tools/random_tools/one_time_random.c && a.exe

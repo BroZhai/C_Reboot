@@ -2,6 +2,8 @@
 #include<stdlib.h>
 #include<time.h>
 
+// #include"../../../Handy_Tools/random_tools/random_tool.h"
+
 #define PrintLine printf("\n")
 
 // 来研究一下随机数生成

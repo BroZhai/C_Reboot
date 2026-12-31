@@ -4,6 +4,9 @@
 #include<stdio.h> // 不仅用到里面的printf输出, 还要用到scanf获取用户输入 owo
 #include<stdlib.h> // 用到其中的rand()生成伪随机数, 使用rand()前要先用srand()配置一个'种子'
 #include<time.h> // 既然要种子那就用'系统时间'吧 (图个方便
+// 上面的库默认都有include guard, 所以不用担心'重复引入'的问题
+
+#include"../../../Handy_Tools/random_tools/one_time_random.h"
 
 #define PrintLine printf("\n");
 
@@ -16,14 +19,14 @@ int main(){
         3. Unix秒数时间戳的'精度'只到秒(每秒才更新), 如果在循环中用要注意! 
     */
     // 更多具体实践解释见'random_test.c'
-    unsigned int seed = (unsigned int) time(NULL);
-    srand(seed); // 设置种子
-    int rand_num = rand();
+    // unsigned int seed = (unsigned int) time(NULL);
+    // srand(seed); // 设置种子
+    // int rand_num = rand();
     
     // 生成指定范围内的数
     int left=1;
     int right=100;
-    int answer = rand_num % (right-left+1) + left;
+    int answer = one_time_random(left, right);
     
     // 逻辑判断部分
     int is_correct = 0;

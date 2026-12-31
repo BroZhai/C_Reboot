@@ -1,1 +1,0 @@
-int get_random(int min, int max); // 取得指定范围内的随机值 [min, max];
