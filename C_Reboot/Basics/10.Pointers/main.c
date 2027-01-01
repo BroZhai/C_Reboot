@@ -8,7 +8,7 @@ int main(){
     // 单个变量的地址 & 解引用
     int random_value = 114514; // 此处的random_value为'字面量'
     int* value_ptr = &random_value; // 使用 &random_value取得各种'字面量'变量的内存地址, 拿'函数'的地址也是这样
-    printf("The address of randon_value is: %p, and the dereferenced value is: %d\n", (void*)value_ptr, random_value);
+    printf("The address of randon_value is: %p, and the dereferenced value is: %d\n", (void*)value_ptr, *value_ptr);
     PrintLine;
 
     // 多级指针, 某个很难定位的值具有'多重指针'指向 (在CE中基址 + 多层指针偏移 才能锁定到最终真正的值!)
