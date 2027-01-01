@@ -19,4 +19,7 @@ int main(){
     if(num_list == &num_list[0]){
         printf("The address of num_list is equal to the address of the FIRST ELEMENT in list! &num_list[0]\n");
     }
+
+    printf("The address of the first value: %p\n", &num_list[0]);
+    printf("&num_list: %p, value of num_list: %p\n", &num_list, num_list);
 }
