@@ -4,6 +4,9 @@
 #define PrintLine printf("\n")
 
 // 对传入的指针数组的'最后一个'地址所指向的值 + 1, 直接应作用在原指针数组上
+/* 区分: int(*p)[数字] 和 int* pointer_array[]
+    
+ */
 void last_plus_one(int* pointer_array[], int array_size){
     // 取到最后一个元素的地址, 直接解引用得变量/变量值, 再 +1 即可
     *(pointer_array[array_size-1]) = *(pointer_array[array_size-1])+1;

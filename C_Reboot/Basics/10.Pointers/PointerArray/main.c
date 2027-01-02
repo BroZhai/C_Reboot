@@ -41,4 +41,5 @@ int main(){
     printf("The address of num_array is %p, it is pointing to: %p, the dereferenced value is: %p \n", (void*)&num_array, (void*)num_array, (void*)(*num_array));
     printf("The first value is: %p, dereferenced: %d \n", (void*)(*num_array), **num_array);
     printf("The second value is: %p, dereferenced: %d \n", (void*)num_array[1], *(num_array[1]));
+    // printf("The size of num_array is: %d\n", sizeof(num_array));
 }
